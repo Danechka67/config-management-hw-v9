@@ -1,7 +1,9 @@
-?start: value
+start: declaration* value
+declaration: "var" NAME ":=" value
 ?value: NUMBER -> number
       | STRING -> string
       | table
+      | "|" NAME "|" -> reference
 
 table: "table" "(" [entry ("," entry)* ","?] ")"
 entry: NAME "=>" value

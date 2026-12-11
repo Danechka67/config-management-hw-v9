@@ -37,6 +37,31 @@ def syntax_error(source, error):
 class Values(Transformer_NonRecursive):
     """Преобразовать разобранные значения в числа, строки и словари."""
 
+    def __init__(self):
+        """Создать отдельную таблицу констант для каждого документа."""
+        super().__init__()
+        self.constants = {}
+
+    def start(self, children):
+        """Вернуть итоговое значение, отбросив объявления."""
+        return children[-1]
+
+    @v_args(meta=True)
+    def declaration(self, meta, children):
+        """Зарегистрировать вычисленное значение константы."""
+        name, value = children
+        if name in self.constants:
+            raise diagnostic(meta, f"константа {name!s} уже объявлена")
+        self.constants[name] = value
+
+    @v_args(meta=True)
+    def reference(self, meta, children):
+        """Подставить значение ранее объявленной константы."""
+        name = children[0]
+        if name not in self.constants:
+            raise diagnostic(meta, f"константа {name!s} не объявлена")
+        return self.constants[name]
+
     @v_args(meta=True)
     def number(self, meta, children):
         """Получить целое число из лексемы."""
