@@ -1,0 +1,8 @@
+title: Лесная тропа
+player:
+  name: Лучник
+  health: 100
+  energy: 30
+level:
+  difficulty: normal
+  lives: 3

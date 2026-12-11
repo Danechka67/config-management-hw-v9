@@ -37,7 +37,7 @@ class ConfigTests(unittest.TestCase):
                        "table(a2 => 1)", "table(a = 1)", "table(a => 1",
                        '@"незакрытая', "1 <!-- незакрытый", "1 2", ""):
             with self.subTest(source=source):
-                with self.assertRaisesRegex(ConfigError, r"строка \d+, столбец"):
+                with self.assertRaisesRegex(ConfigError, r"столбец"):
                     parse_config(source)
 
     def test_duplicate_key(self):

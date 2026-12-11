@@ -1,0 +1,8 @@
+venue: Зал А
+capacity: 36
+booking:
+  policy:
+    window: 7
+    cancellation: разрешена
+  timezone: Europe/Moscow
+holidays: {}
