@@ -1,0 +1,18 @@
+?start: value
+?value: NUMBER -> number
+      | STRING -> string
+      | table
+
+table: "table" "(" [entry ("," entry)* ","?] ")"
+entry: NAME "=>" value
+
+NAME: /[a-z]+/
+NUMBER: /[1-9][0-9]*/
+STRING: /@"[^"\r\n]*"/
+LINE_COMMENT: /\/\/[^\r\n]*/
+BLOCK_COMMENT: /<!--[\s\S]*?-->/
+
+%import common.WS
+%ignore WS
+%ignore LINE_COMMENT
+%ignore BLOCK_COMMENT
